@@ -396,7 +396,7 @@ code {
   z-index: 120;
   top: calc(100% + 0.5rem);
   inset-inline-end: 0;
-  min-width: 9.5rem;
+  min-width: 8rem;
   margin: 0;
   padding: 0.35rem;
   list-style: none;
@@ -1278,9 +1278,10 @@ code {
 }
 
 .case-callout .button {
+  max-width: 100%;
   padding: 0.75rem 0.9rem;
   font-size: 0.68rem;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .side-case {
@@ -1697,6 +1698,7 @@ code {
   font-weight: 550;
   letter-spacing: -0.008em;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .dossier-note {
@@ -2405,7 +2407,7 @@ code {
   }
 
   .hero-title {
-    font-size: clamp(2.3rem, 11.8vw, 3.4rem);
+    font-size: clamp(1.75rem, 11.8vw, 3.4rem);
   }
 
   .brand {
@@ -2436,7 +2438,7 @@ code {
   }
 
   .case-art-title {
-    font-size: clamp(4rem, 19vw, 5.4rem);
+    font-size: clamp(3rem, 19vw, 5.4rem);
   }
 
   .case-art-stamp {
@@ -2820,11 +2822,11 @@ code {
 
 @media (max-width: 62rem) {
   :root[lang='fr'] .hero-title {
-    font-size: clamp(2rem, 10vw, 6.2rem);
+    font-size: clamp(1.5rem, 10vw, 6.2rem);
   }
 
   :root[lang='ar'] .hero-title {
-    font-size: clamp(1.82rem, 9.3vw, 6.2rem);
+    font-size: clamp(1.25rem, 9.3vw, 6.2rem);
   }
 }
 
@@ -2834,6 +2836,23 @@ code {
   }
 }
 
+
+
+@media (max-width: 30rem) {
+  .case-callout .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 18.75rem) {
+  .brand {
+    gap: 0;
+  }
+
+  .brand-name {
+    display: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
