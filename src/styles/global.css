@@ -910,56 +910,9 @@ code {
   text-transform: uppercase;
 }
 
-.obi {
-  overflow: hidden;
-  background: var(--fg);
-  color: var(--bg);
-  border-block: 2px solid var(--fg);
-}
-
-.obi-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  padding-block: 0.68rem;
-  white-space: nowrap;
-  animation: obi-scroll 38s linear infinite;
-  will-change: transform;
-}
-
-.obi:hover .obi-track {
-  animation-play-state: paused;
-}
-
-@keyframes obi-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-33.3333%, 0, 0);
-  }
-}
-
-.obi-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 2.25rem;
-  padding-inline-end: 2.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.obi-dot {
-  flex: none;
-  width: 0.34rem;
-  height: 0.34rem;
-  background: var(--red-fixed);
-  transform: rotate(45deg);
+.work {
+  padding-top: clamp(4rem, 7vw, 6.5rem);
+  border-top: 2px solid var(--fg);
 }
 
 .case {
@@ -2721,7 +2674,6 @@ code {
     .contact-fine,
     .not-found-top,
     .not-found-bottom,
-    .obi-item,
     .button,
     .text-link
   ) {
@@ -2776,9 +2728,6 @@ code {
   line-height: 1.5;
 }
 
-:root[lang='ar'] .obi-item {
-  font-size: 0.68rem;
-}
 
 [dir='rtl'] .panel-speech::after {
   inset-inline-start: auto;
@@ -2802,10 +2751,6 @@ code {
 [dir='rtl'] .laws::before,
 [dir='rtl'] .contact-panel::before {
   transform: scaleX(-1);
-}
-
-[dir='rtl'] .obi-track {
-  animation-direction: reverse;
 }
 
 [dir='rtl'] .dossier-photo {
@@ -2857,11 +2802,6 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .obi-track {
-    animation: none !important;
-    transform: none !important;
   }
 
   *,

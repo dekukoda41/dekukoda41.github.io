@@ -53,7 +53,6 @@ export interface Translation {
     };
     imageAlt: string;
   };
-  obi: string[];
   work: {
     index: string;
     label: string;
@@ -186,7 +185,6 @@ const en: Translation = {
     imageAlt:
       'Halftone manga-style portrait of a cat in round glasses and a red patterned bow tie, both paws on a keyboard, mid-meow.',
   },
-  obi: ['Linux servers', 'Frappe / ERPNext', 'Python', 'Bash', 'systemd', 'Git', 'Boring by design'],
   work: {
     index: '01',
     label: 'Selected work',
@@ -382,7 +380,6 @@ const fr: Translation = {
     imageAlt:
       'Portrait en demi-teintes, façon manga, d’un chat à lunettes rondes et nœud papillon rouge à motifs, les deux pattes sur un clavier, en train de miauler.',
   },
-  obi: ['Serveurs Linux', 'Frappe / ERPNext', 'Python', 'Bash', 'systemd', 'Git', 'Calme par conception'],
   work: {
     index: '01',
     label: 'Projets sélectionnés',
@@ -578,7 +575,6 @@ const ar: Translation = {
     imageAlt:
       'صورة بطريقة الطباعة النصفية بأسلوب المانغا لقطّة ترتدي نظارة مستديرة وربطة عنق حمراء منقّطة، تضع كفّيها على لوحة مفاتيح وهي تموء.',
   },
-  obi: ['خوادم Linux', 'Frappe / ERPNext', 'Python', 'Bash', 'systemd', 'Git', 'الهدوء مقصود'],
   work: {
     index: '01',
     label: 'أعمال مختارة',
