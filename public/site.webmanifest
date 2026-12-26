@@ -1,0 +1,20 @@
+{
+  "name": "dekukoda41",
+  "short_name": "dekukoda41",
+  "description": "Sysadmin in Algeria. I make servers boring. Frappe apps behave.",
+  "start_url": "/",
+  "background_color": "#f2ecdf",
+  "theme_color": "#f2ecdf",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

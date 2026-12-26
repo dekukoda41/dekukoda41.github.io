@@ -1,0 +1,54 @@
+---
+import Seal from './Seal.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-identity">
+      <a class="brand" href="/" aria-label="dekukoda41 — home">
+        <Seal class="seal--sm" />
+        <span class="brand-name">dekukoda41</span>
+      </a>
+      <p class="footer-line">
+        Linux servers, Frappe apps, and one cat with strong opinions.
+      </p>
+      <p class="footer-colophon">
+        Built with Astro. Set in Bricolage Grotesque, Instrument Serif &amp; JetBrains Mono.
+        Written in Algeria. Supervised by a cat.
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <p class="footer-heading">Contents</p>
+      <ul>
+        <li><a href="/#work">01 — Work</a></li>
+        <li><a href="/#laws">02 — Field notes</a></li>
+        <li><a href="/#about">03 — About</a></li>
+        <li><a href="/#contact">04 — Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-contact">
+      <p class="footer-heading">Elsewhere</p>
+      <ul>
+        <li>
+          <a href="https://github.com/dekukoda41">GitHub <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <a href="https://github.com/dekukoda41/dekukoda41.github.io">
+            Site source <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li><a href="mailto:dekukoda41@users.noreply.github.com">Email</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-base">
+    <p>© {year} dekukoda41</p>
+    <p>No trackers. No cookies. No pop-ups.</p>
+    <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>

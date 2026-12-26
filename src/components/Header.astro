@@ -1,0 +1,146 @@
+---
+import Seal from './Seal.astro';
+
+const links = [
+  { href: '/#work', label: 'Work', index: '01' },
+  { href: '/#laws', label: 'Laws', index: '02' },
+  { href: '/#about', label: 'About', index: '03' },
+  { href: '/#contact', label: 'Contact', index: '04' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="dekukoda41 — home">
+      <Seal class="seal--sm" />
+      <span class="brand-name">dekukoda41</span>
+    </a>
+
+    <nav id="primary-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} data-index={link.index}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="icon-button theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch color theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8a8.7 8.7 0 1 0 11.5 11.5Z"></path>
+        </svg>
+      </button>
+
+      <button
+        class="menu-toggle icon-button"
+        type="button"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span class="menu-label" data-menu-label>Menu</span>
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const themeButtons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+  const themeMetas = document.querySelectorAll<HTMLMetaElement>('[data-theme-color]');
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const isDark = () => root.dataset.theme === 'dark';
+
+  const syncTheme = () => {
+    const dark = isDark();
+    themeButtons.forEach((button) => {
+      button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    });
+    themeMetas.forEach((meta) => {
+      meta.removeAttribute('media');
+      meta.content = dark ? '#121210' : '#f2ecdf';
+    });
+  };
+
+  const applyTheme = (theme: 'light' | 'dark', persist: boolean) => {
+    if (theme === 'dark') {
+      root.dataset.theme = 'dark';
+    } else {
+      delete root.dataset.theme;
+    }
+    if (persist) {
+      try {
+        localStorage.setItem('theme', theme);
+      } catch (error) {}
+    }
+    syncTheme();
+  };
+
+  themeButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      applyTheme(isDark() ? 'light' : 'dark', true);
+    });
+  });
+
+  darkQuery.addEventListener('change', (event) => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem('theme');
+    } catch (error) {}
+    if (!stored) applyTheme(event.matches ? 'dark' : 'light', false);
+  });
+
+  syncTheme();
+
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.getElementById('primary-nav');
+  const menuLabel = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  if (menuButton && nav) {
+    const setMenu = (open: boolean) => {
+      menuButton.setAttribute('aria-expanded', String(open));
+      nav.toggleAttribute('data-open', open);
+      if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+    };
+
+    menuButton.addEventListener('click', () => {
+      setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+
+    nav.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setMenu(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+      if (event.matches) setMenu(false);
+    });
+  }
+</script>
