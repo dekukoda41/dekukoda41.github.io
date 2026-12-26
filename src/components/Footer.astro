@@ -1,54 +1,63 @@
 ---
 import Seal from './Seal.astro';
+import { localePaths, translations, type Locale } from '../i18n/translations';
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const t = translations[locale];
+const prefix = locale === 'en' ? '' : `/${locale}`;
+const homeHref = localePaths[locale];
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-identity">
-      <a class="brand" href="/" aria-label="dekukoda41 — home">
+      <a class="brand" href={homeHref} aria-label={t.common.homeAria}>
         <Seal class="seal--sm" />
         <span class="brand-name">dekukoda41</span>
       </a>
-      <p class="footer-line">
-        Linux servers, Frappe apps, and one cat with strong opinions.
-      </p>
-      <p class="footer-colophon">
-        Built with Astro. Set in Bricolage Grotesque, Instrument Serif &amp; JetBrains Mono.
-        Written in Algeria. Supervised by a cat.
-      </p>
+      <p class="footer-line">{t.footer.line}</p>
+      <p class="footer-colophon">{t.footer.colophon}</p>
     </div>
 
-    <nav class="footer-nav" aria-label="Footer">
-      <p class="footer-heading">Contents</p>
+    <nav class="footer-nav" aria-label={t.footer.contents}>
+      <p class="footer-heading">{t.footer.contents}</p>
       <ul>
-        <li><a href="/#work">01 — Work</a></li>
-        <li><a href="/#laws">02 — Field notes</a></li>
-        <li><a href="/#about">03 — About</a></li>
-        <li><a href="/#contact">04 — Contact</a></li>
+        {
+          t.nav.items.map((item, index) => (
+            <li>
+              <a href={`${prefix}/#${item.key}`}>
+                {String(index + 1).padStart(2, '0')} — {item.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
 
     <div class="footer-contact">
-      <p class="footer-heading">Elsewhere</p>
+      <p class="footer-heading">{t.footer.elsewhere}</p>
       <ul>
         <li>
-          <a href="https://github.com/dekukoda41">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/dekukoda41">{t.footer.github} <span aria-hidden="true">↗</span></a>
         </li>
         <li>
           <a href="https://github.com/dekukoda41/dekukoda41.github.io">
-            Site source <span aria-hidden="true">↗</span>
+            {t.footer.source} <span aria-hidden="true">↗</span>
           </a>
         </li>
-        <li><a href="mailto:dekukoda41@users.noreply.github.com">Email</a></li>
+        <li><a href="mailto:dekukoda41@users.noreply.github.com">{t.footer.email}</a></li>
       </ul>
     </div>
   </div>
 
   <div class="container footer-base">
     <p>© {year} dekukoda41</p>
-    <p>No trackers. No cookies. No pop-ups.</p>
-    <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <p>{t.footer.baseMotto}</p>
+    <a class="back-to-top" href="#top">{t.footer.backToTop} <span aria-hidden="true">↑</span></a>
   </div>
 </footer>

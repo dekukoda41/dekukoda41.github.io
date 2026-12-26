@@ -2,20 +2,41 @@
 import bricolageWoff from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import jetbrainsWoff from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import instrumentSerifWoff from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import arabic400Woff from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
+import arabic500Woff from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2?url';
+import arabic600Woff from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url';
+import arabic700Woff from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { localeMeta, localePaths, translations, type Locale } from '../i18n/translations';
 
 interface Props {
   title: string;
   description: string;
+  locale?: Locale;
+  canonicalPath?: string;
+  alternate?: boolean;
   noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  locale = 'en',
+  canonicalPath,
+  alternate = false,
+  noindex = false,
+} = Astro.props;
+
 const site = Astro.site ?? new URL('https://dekukoda41.github.io');
-const canonical = new URL(Astro.url.pathname, site);
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, site);
 const ogImage = new URL('/og.jpg', site);
+const { dir, ogLocale } = localeMeta[locale];
+const alternateLocales = (Object.keys(localePaths) as Locale[]).filter((item) => item !== locale);
+const arabicRange =
+  'U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF';
+
 const fontFaces = `
   @font-face {
     font-family: 'Bricolage Grotesque Variable';
@@ -38,11 +59,43 @@ const fontFaces = `
     font-weight: 400;
     src: url(${instrumentSerifWoff}) format('woff2');
   }
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url(${arabic400Woff}) format('woff2');
+    unicode-range: ${arabicRange};
+  }
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url(${arabic500Woff}) format('woff2');
+    unicode-range: ${arabicRange};
+  }
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url(${arabic600Woff}) format('woff2');
+    unicode-range: ${arabicRange};
+  }
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url(${arabic700Woff}) format('woff2');
+    unicode-range: ${arabicRange};
+  }
 `;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,11 +115,23 @@ const fontFaces = `
     <style is:inline set:html={fontFaces}></style>
     <link rel="preload" href={bricolageWoff} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={instrumentSerifWoff} as="font" type="font/woff2" crossorigin />
+    {locale === 'ar' && <link rel="preload" href={arabic400Woff} as="font" type="font/woff2" crossorigin />}
+    {locale === 'ar' && <link rel="preload" href={arabic700Woff} as="font" type="font/woff2" crossorigin />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="dekukoda41" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
+    {
+      alternate && (
+        <>
+          <link rel="alternate" hreflang="en" href={new URL(localePaths.en, site)} />
+          <link rel="alternate" hreflang="fr" href={new URL(localePaths.fr, site)} />
+          <link rel="alternate" hreflang="ar" href={new URL(localePaths.ar, site)} />
+          <link rel="alternate" hreflang="x-default" href={new URL(localePaths.en, site)} />
+        </>
+      )
+    }
     {noindex && <meta name="robots" content="noindex" />}
 
     <meta name="color-scheme" content="light dark" />
@@ -80,7 +145,13 @@ const fontFaces = `
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="dekukoda41" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale} />
+    {
+      alternate &&
+        alternateLocales.map((item) => (
+          <meta property="og:locale:alternate" content={localeMeta[item].ogLocale} />
+        ))
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -103,9 +174,9 @@ const fontFaces = `
     />
   </head>
   <body id="top">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <Header />
+    <a class="skip-link" href="#main-content">{translations[locale].common.skip}</a>
+    <Header locale={locale} />
     <slot />
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

@@ -1,0 +1,333 @@
+---
+import { Image, Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import heroCat from '../assets/hero-cat.png';
+import avatar from '../assets/avatar.jpg';
+import { localePaths, translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const t = translations[locale];
+const email = 'mailto:dekukoda41@users.noreply.github.com';
+const questEmail = `${email}?subject=${encodeURIComponent(t.work.quest.emailSubject)}`;
+const github = 'https://github.com/dekukoda41';
+const source = 'https://github.com/dekukoda41/dekukoda41.github.io';
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  locale={locale}
+  canonicalPath={localePaths[locale]}
+  alternate
+>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="kicker-mark" aria-hidden="true"></span>
+            {t.hero.kicker}
+          </p>
+
+          <h1 id="hero-title" class="hero-title">
+            <span class="sr-only">{t.hero.titleSr}</span>
+            {
+              t.hero.lines.map((line) =>
+                line.kind === 'serif' ? (
+                  <span class="hero-line hero-line--serif" aria-hidden="true">
+                    {line.text}
+                  </span>
+                ) : line.kind === 'mark' ? (
+                  <span class="hero-line hero-line--mark" aria-hidden="true">
+                    {line.text}
+                    <span class="hero-period">.</span>
+                    <svg class="hero-underline" viewBox="0 0 300 18" preserveAspectRatio="none" focusable="false">
+                      <path d="M4 12C58 4 116 16 174 8C218 2 258 10 296 5" />
+                    </svg>
+                  </span>
+                ) : (
+                  <span class="hero-line" aria-hidden="true">
+                    {line.text}
+                  </span>
+                ),
+              )
+            }
+          </h1>
+
+          <p class="hero-lead" set:html={t.hero.leadHtml} />
+
+          <div class="hero-actions">
+            <a class="button" href="#work">
+              {t.hero.ctaPrimary} <span class="button-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a class="text-link" href={email}>{t.hero.ctaSecondary} <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <ul class="hero-meta">
+            {t.hero.meta.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <figure class="hero-panel">
+          <div class="panel-top" aria-hidden="true">
+            {t.hero.panel.top.map((item) => <span>{item}</span>)}
+          </div>
+          <div class="panel-art">
+            <Picture
+              src={heroCat}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[380, 560, 760]}
+              sizes="(min-width: 64rem) 33rem, (min-width: 48rem) 42vw, 92vw"
+              alt={t.hero.imageAlt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div class="panel-speech">
+              <p>{t.hero.panel.speech[0]}<br /><em>{t.hero.panel.speech[1]}</em></p>
+            </div>
+          </div>
+          <figcaption class="panel-caption">
+            {t.hero.panel.caption.map((item) => <span>{item}</span>)}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="obi" aria-hidden="true">
+      <div class="obi-track">
+        {
+          [...t.obi, ...t.obi, ...t.obi].map((item) => (
+            <span class="obi-item">
+              {item}
+              <span class="obi-dot"></span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="section-index"><span class="index-num">{t.work.index}</span> {t.work.label}</p>
+            <h2 id="work-title" class="section-title">
+              {t.work.titleBefore}<em>{t.work.titleEm}</em>
+            </h2>
+          </div>
+          <p class="section-intro">{t.work.intro}</p>
+        </header>
+
+        <article class="case" aria-labelledby="quest-title">
+          <div class="case-art" aria-hidden="true">
+            <div class="case-art-top">
+              <span>{t.work.questArt.top[0]}</span>
+              <span>{t.work.questArt.top[1]}</span>
+            </div>
+            <div class="case-art-body">
+              <p class="case-art-kicker">{t.work.questArt.kicker}</p>
+              <p class="case-art-title">Quest<span>.</span></p>
+              <p class="case-art-sub">{t.work.questArt.sub}</p>
+              <span class="case-art-stamp">v0.0.1</span>
+            </div>
+            <div class="case-art-bottom">
+              <span>{t.work.questArt.bottom[0]}</span>
+              <span>{t.work.questArt.bottom[1]}</span>
+            </div>
+          </div>
+
+          <div class="case-body">
+            <div class="case-meta">
+              <span class="status"><span class="status-dot" aria-hidden="true"></span>{t.work.quest.status}</span>
+              <span class="case-meta-note">{t.work.quest.meta}</span>
+            </div>
+            <h3 id="quest-title" class="case-title">Quest</h3>
+            <p class="case-deck">{t.work.quest.deck}</p>
+            <p class="case-text" set:html={t.work.quest.textHtml} />
+
+            <ol class="modules">
+              {
+                t.work.quest.modules.map((module) => (
+                  <li>
+                    <span class="module-num">{module.number}</span>
+                    <div>
+                      <h4>{module.title}</h4>
+                      <p>{module.text}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <ul class="tag-list">
+              {t.work.quest.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+
+            <div class="case-callout">
+              <div>
+                <p class="callout-title">{t.work.quest.calloutTitle}</p>
+                <p class="callout-text">{t.work.quest.calloutText}</p>
+              </div>
+              <a class="button" href={questEmail}>
+                {t.work.quest.calloutCta} <span class="button-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="side-case" aria-labelledby="site-title">
+          <div class="side-case-head">
+            <p class="side-case-index">{t.work.side.index}</p>
+            <h3 id="site-title">{t.work.side.title}</h3>
+            <p class="side-case-tag">{t.work.side.tag}</p>
+          </div>
+          <div class="side-case-body">
+            <p>{t.work.side.body}</p>
+            <dl class="specs">
+              {
+                t.work.side.specs.map((spec) => (
+                  <div>
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <ul class="tag-list">
+              {t.work.side.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+            <a class="text-link" href={source}>{t.work.side.sourceCta} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="laws" id="laws" aria-labelledby="laws-title">
+      <div class="container">
+        <header class="section-head section-head--laws">
+          <div>
+            <p class="section-index"><span class="index-num">{t.laws.index}</span> {t.laws.label}</p>
+            <h2 id="laws-title" class="section-title">
+              {t.laws.titleBefore}<em>{t.laws.titleEm}</em>
+            </h2>
+          </div>
+          <p class="section-intro">{t.laws.intro}</p>
+        </header>
+
+        <ol class="laws-grid">
+          {
+            t.laws.items.map((law, index) => (
+              <li class="law">
+                <span class="law-num">{String(index + 1).padStart(2, '0')}</span>
+                <blockquote>
+                  <p set:html={law.quoteHtml} />
+                </blockquote>
+                <p class="law-note">{law.note}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="section-index"><span class="index-num">{t.about.index}</span> {t.about.label}</p>
+            <h2 id="about-title" class="section-title">
+              {t.about.titleBefore}<em>{t.about.titleEm}</em>
+            </h2>
+          </div>
+          <p class="section-intro">{t.about.intro}</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-story">
+            <p class="about-lede">{t.about.lede}</p>
+            <p set:html={t.about.bodyHtml} />
+
+            <div class="practice-grid">
+              {
+                t.about.practices.map((practice) => (
+                  <div class="practice">
+                    <p class="practice-label">{practice.label}</p>
+                    <h3>{practice.title}</h3>
+                    <p>{practice.text}</p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="kit">
+              <h3 class="kit-title">{t.about.kitTitle}</h3>
+              <ul class="tag-list">
+                {t.about.kit.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <aside class="dossier" aria-labelledby="dossier-title">
+            <div class="dossier-top">
+              <p>{t.about.dossier.top[0]}</p>
+              <p>{t.about.dossier.top[1]}</p>
+            </div>
+            <div class="dossier-photo">
+              <Image
+                src={avatar}
+                widths={[160, 320]}
+                sizes="15rem"
+                alt={t.about.dossier.photoAlt}
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{t.about.dossier.photoCaption}</span>
+            </div>
+            <h3 id="dossier-title" class="dossier-name">{t.about.dossier.subject}</h3>
+            <dl class="dossier-fields">
+              {
+                t.about.dossier.fields.map((field) => (
+                  <div>
+                    <dt>{field.label}</dt>
+                    <dd>{field.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="dossier-note">{t.about.dossier.note}</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <span class="contact-stamp" aria-hidden="true">41</span>
+          <div class="contact-copy">
+            <p class="contact-index"><span>{t.contact.index}</span> {t.contact.label}</p>
+            <h2 id="contact-title" class="contact-title">
+              {t.contact.titleBefore}<em>{t.contact.titleEm}</em>{t.contact.titleAfter}<span class="contact-dot">.</span>
+            </h2>
+            <p class="contact-lead">{t.contact.lead}</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button button--paper" href={email}>
+              {t.contact.emailCta} <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href={github}>
+              {t.contact.link} <span aria-hidden="true">↗</span>
+            </a>
+            <p class="contact-fine">{t.contact.fine}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

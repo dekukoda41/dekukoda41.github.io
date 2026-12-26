@@ -1,28 +1,35 @@
 ---
 import Seal from './Seal.astro';
+import { localeMeta, localePaths, translations, type Locale } from '../i18n/translations';
 
-const links = [
-  { href: '/#work', label: 'Work', index: '01' },
-  { href: '/#laws', label: 'Laws', index: '02' },
-  { href: '/#about', label: 'About', index: '03' },
-  { href: '/#contact', label: 'Contact', index: '04' },
-];
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const t = translations[locale];
+const prefix = locale === 'en' ? '' : `/${locale}`;
+const homeHref = localePaths[locale];
+const languageOptions = (Object.keys(localeMeta) as Locale[]).map((code) => ({
+  code,
+  ...localeMeta[code],
+}));
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="dekukoda41 — home">
+    <a class="brand" href={homeHref} aria-label={t.common.homeAria}>
       <Seal class="seal--sm" />
       <span class="brand-name">dekukoda41</span>
     </a>
 
-    <nav id="primary-nav" class="site-nav" aria-label="Primary">
+    <nav id="primary-nav" class="site-nav" aria-label={t.nav.primaryAria}>
       <ul>
         {
-          links.map((link) => (
+          t.nav.items.map((item, index) => (
             <li>
-              <a href={link.href} data-index={link.index}>
-                {link.label}
+              <a href={`${prefix}/#${item.key}`} data-index={String(index + 1).padStart(2, '0')}>
+                {item.label}
               </a>
             </li>
           ))
@@ -31,18 +38,46 @@ const links = [
     </nav>
 
     <div class="header-actions">
+      <details class="lang-menu" data-lang-menu>
+        <summary aria-label={`${t.common.langAria}: ${localeMeta[locale].label}`}>
+          <span>{localeMeta[locale].short}</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+            <path d="M2 4.5 6 8.5l4-4"></path>
+          </svg>
+        </summary>
+        <ul>
+          {
+            languageOptions.map((option) => (
+              <li>
+                <a
+                  href={localePaths[option.code]}
+                  hreflang={option.code}
+                  lang={option.code}
+                  aria-current={option.code === locale ? 'page' : undefined}
+                  data-lang-link
+                >
+                  {option.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+
       <button
         class="icon-button theme-toggle"
         type="button"
         data-theme-toggle
-        aria-label="Switch color theme"
+        data-label-light={t.common.themeLight}
+        data-label-dark={t.common.themeDark}
+        aria-label={t.common.themeDark}
       >
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="12" r="4.2"></circle>
           <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
         </svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8a8.7 8.7 0 1 0 11.5 11.5Z"></path>
+          <path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8a8.7 8.7 0 0 0 11.5 11.5Z"></path>
         </svg>
       </button>
 
@@ -52,8 +87,11 @@ const links = [
         aria-controls="primary-nav"
         aria-expanded="false"
         data-menu-toggle
+        data-label-menu={t.common.menu}
+        data-label-close={t.common.close}
+        aria-label={t.common.menu}
       >
-        <span class="menu-label" data-menu-label>Menu</span>
+        <span class="menu-label" data-menu-label>{t.common.menu}</span>
         <span class="menu-bars" aria-hidden="true">
           <span></span>
           <span></span>
@@ -74,8 +112,11 @@ const links = [
   const syncTheme = () => {
     const dark = isDark();
     themeButtons.forEach((button) => {
-      button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-      button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      const label = dark ? button.dataset.labelLight : button.dataset.labelDark;
+      if (label) {
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
     });
     themeMetas.forEach((meta) => {
       meta.removeAttribute('media');
@@ -119,9 +160,11 @@ const links = [
 
   if (menuButton && nav) {
     const setMenu = (open: boolean) => {
+      const label = (open ? menuButton.dataset.labelClose : menuButton.dataset.labelMenu) ?? '';
       menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', label);
       nav.toggleAttribute('data-open', open);
-      if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+      if (menuLabel) menuLabel.textContent = label;
     };
 
     menuButton.addEventListener('click', () => {
@@ -143,4 +186,26 @@ const links = [
       if (event.matches) setMenu(false);
     });
   }
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-lang-menu]').forEach((menu) => {
+    const summary = menu.querySelector('summary');
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open && summary) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    menu.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.location.hash) {
+          const target = new URL(link.href, window.location.origin);
+          target.hash = window.location.hash;
+          link.href = `${target.pathname}${target.search}${target.hash}`;
+        }
+      });
+    });
+  });
 </script>
