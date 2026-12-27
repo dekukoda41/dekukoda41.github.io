@@ -1,7 +1,5 @@
 ---
 import bricolageWoff from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
-import jetbrainsWoff from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
-import instrumentSerifWoff from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 import arabic400Woff from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
 import arabic500Woff from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2?url';
 import arabic600Woff from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url';
@@ -44,20 +42,6 @@ const fontFaces = `
     font-display: swap;
     font-weight: 200 800;
     src: url(${bricolageWoff}) format('woff2-variations');
-  }
-  @font-face {
-    font-family: 'JetBrains Mono Variable';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 800;
-    src: url(${jetbrainsWoff}) format('woff2-variations');
-  }
-  @font-face {
-    font-family: 'Instrument Serif';
-    font-style: italic;
-    font-display: swap;
-    font-weight: 400;
-    src: url(${instrumentSerifWoff}) format('woff2');
   }
   @font-face {
     font-family: 'IBM Plex Sans Arabic';
@@ -114,7 +98,6 @@ const fontFaces = `
     </script>
     <style is:inline set:html={fontFaces}></style>
     <link rel="preload" href={bricolageWoff} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={instrumentSerifWoff} as="font" type="font/woff2" crossorigin />
     {locale === 'ar' && <link rel="preload" href={arabic400Woff} as="font" type="font/woff2" crossorigin />}
     {locale === 'ar' && <link rel="preload" href={arabic700Woff} as="font" type="font/woff2" crossorigin />}
     <title>{title}</title>
@@ -136,7 +119,7 @@ const fontFaces = `
 
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)" data-theme-color />
-    <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" data-theme-color />
+    <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)" data-theme-color />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -161,7 +144,7 @@ const fontFaces = `
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Manga-style cover reading: dekukoda41. I make servers boring. Frappe apps behave."
+      content="dekukoda41, system administrator and Frappe developer in Algeria"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -170,7 +153,7 @@ const fontFaces = `
     <meta name="twitter:image" content={ogImage} />
     <meta
       name="twitter:image:alt"
-      content="Manga-style cover reading: dekukoda41. I make servers boring. Frappe apps behave."
+      content="dekukoda41, system administrator and Frappe developer in Algeria"
     />
   </head>
   <body id="top">

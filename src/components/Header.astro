@@ -19,18 +19,16 @@ const languageOptions = (Object.keys(localeMeta) as Locale[]).map((code) => ({
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href={homeHref} aria-label={t.common.homeAria}>
-      <Seal class="seal--sm" />
+      <Seal class="seal" />
       <span class="brand-name">dekukoda41</span>
     </a>
 
     <nav id="primary-nav" class="site-nav" aria-label={t.nav.primaryAria}>
       <ul>
         {
-          t.nav.items.map((item, index) => (
+          t.nav.items.map((item) => (
             <li>
-              <a href={`${prefix}/#${item.key}`} data-index={String(index + 1).padStart(2, '0')}>
-                {item.label}
-              </a>
+              <a href={`${prefix}/#${item.key}`}>{item.label}</a>
             </li>
           ))
         }
@@ -41,9 +39,6 @@ const languageOptions = (Object.keys(localeMeta) as Locale[]).map((code) => ({
       <details class="lang-menu" data-lang-menu>
         <summary aria-label={`${t.common.langAria}: ${localeMeta[locale].label}`}>
           <span>{localeMeta[locale].short}</span>
-          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-            <path d="M2 4.5 6 8.5l4-4"></path>
-          </svg>
         </summary>
         <ul>
           {
@@ -120,7 +115,7 @@ const languageOptions = (Object.keys(localeMeta) as Locale[]).map((code) => ({
     });
     themeMetas.forEach((meta) => {
       meta.removeAttribute('media');
-      meta.content = dark ? '#121210' : '#f2ecdf';
+      meta.content = dark ? '#131311' : '#f2ecdf';
     });
   };
 
